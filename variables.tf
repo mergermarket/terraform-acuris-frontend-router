@@ -2,7 +2,7 @@ variable "cloudfront_migrated" {
   description = "DEPRECATED - no longer used. Fastly is no longer managed by this module (see fastly.tf); kept so existing callers don't break"
   type        = string
   default     = "false"
-  
+
 }
 
 # required
@@ -13,7 +13,7 @@ variable "fastly_domain" {
 
 variable "additional_fastly_domains" {
   default = []
-  type = list(string)
+  type    = list(string)
 }
 
 variable "domain_no_prefix" {
@@ -36,7 +36,7 @@ variable "component" {
 
 variable "platform_config" {
   description = "Platform configuration"
-  type        = map
+  type        = map(any)
   default     = {}
 }
 
@@ -197,9 +197,9 @@ variable "custom_vcl_deliver" {
 }
 
 variable "bypass_busy_wait" {
-  type = string
+  type        = string
   description = "Disable collapsed forwarding, so you don't wait for other objects to origin."
-  default = "false"
+  default     = "false"
 }
 
 variable "proxy_error_response" {
@@ -225,13 +225,13 @@ EOF
 variable "not_found_response" {
   type        = string
   description = "The html error document to send for a not found error"
-  default     = "" 
+  default     = ""
 }
 
 variable "error_response" {
   type        = string
   description = "The html error document to send for a server error"
-  default     = "" 
+  default     = ""
 }
 
 variable "ecs_cluster" {
@@ -265,7 +265,7 @@ variable "dev_subdomain" {
 
 variable "alias" {
   description = "Creates a CNAME dns record type"
-  default = true
+  default     = true
 }
 
 variable "run_data" {
@@ -275,7 +275,7 @@ variable "run_data" {
 
 variable "sticky" {
   description = "turn on sticky"
-  default = []
+  default     = []
 }
 
 variable "override_host" {
@@ -293,4 +293,10 @@ variable "ingress_prefix_list_ids" {
   description = "A list of customer managed prefix list IDs allowed to access the ALB on ports 80 and 443. If empty, the ALB is open to 0.0.0.0/0 on those ports"
   type        = list(string)
   default     = []
+}
+
+variable "ssl_policy" {
+  description = "The name of the SSL (security) policy for the ALB HTTPS listener, which determines the TLS protocols and ciphers the ALB will negotiate. Defaults to the AWS provider default"
+  type        = string
+  default     = "ELBSecurityPolicy-2016-08"
 }

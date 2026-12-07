@@ -69,6 +69,12 @@ variable "preserve_host_header" {
   default     = "false"
 }
 
+variable "ssl_policy" {
+  description = "The name of the SSL (security) policy for the HTTPS listener, which determines the TLS protocols and ciphers the ALB will negotiate. Defaults to the AWS provider default"
+  type        = string
+  default     = "ELBSecurityPolicy-2016-08"
+}
+
 variable "ingress_prefix_list_ids" {
   description = "A list of customer managed prefix list IDs allowed to access the ALB on ports 80 and 443. If empty, the ALB is open to 0.0.0.0/0 on those ports"
   type        = list(string)

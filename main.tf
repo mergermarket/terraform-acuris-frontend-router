@@ -1,5 +1,5 @@
 locals {
-  simple_env = can(split("_", var.env)) ? split("_", var.env)[0] : var.env
+  simple_env                     = can(split("_", var.env)) ? split("_", var.env)[0] : var.env
   default_target_group_component = var.default_target_group_component != "" ? var.default_target_group_component : "${var.component}-default-target-group"
 }
 
@@ -34,6 +34,7 @@ module "alb" {
   run_data                 = var.run_data
   preserve_host_header     = var.preserve_host_header
   ingress_prefix_list_ids  = var.ingress_prefix_list_ids
+  ssl_policy               = var.ssl_policy
 
   tags = {
     component   = var.component
@@ -93,6 +94,6 @@ resource "aws_alb_target_group" "default_target_group" {
       enabled         = stickiness.value["enabled"]
       type            = stickiness.value["type"]
     }
-  } 
+  }
 }
 
