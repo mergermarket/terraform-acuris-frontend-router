@@ -294,3 +294,9 @@ variable "ingress_prefix_list_ids" {
   type        = list(string)
   default     = []
 }
+
+variable "ssl_policy" {
+  description = "The name of the SSL (security) policy for the ALB HTTPS listener, which determines the TLS protocols and ciphers the ALB will negotiate. Defaults to the AWS provider default"
+  type        = string
+  default     = "ELBSecurityPolicy-2016-08"
+}
