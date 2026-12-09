@@ -75,6 +75,12 @@ variable "ssl_policy" {
   default     = "ELBSecurityPolicy-2016-08"
 }
 
+variable "cloudfront_origin_ingress" {
+  description = "Allow the AWS-managed CloudFront origin-facing prefix list to reach the ALB on tcp/443, via a separate security group attached to the ALB. When true and ingress_prefix_list_ids is empty, the default security group is no longer open to 0.0.0.0/0"
+  type        = bool
+  default     = false
+}
+
 variable "ingress_prefix_list_ids" {
   description = "A list of customer managed prefix list IDs allowed to access the ALB on ports 80 and 443. If empty, the ALB is open to 0.0.0.0/0 on those ports"
   type        = list(string)

@@ -34,6 +34,8 @@ module "alb" {
   run_data                 = var.run_data
   preserve_host_header     = var.preserve_host_header
   ingress_prefix_list_ids  = var.ingress_prefix_list_ids
+
+  cloudfront_origin_ingress = var.cloudfront_origin_ingress
   ssl_policy               = var.ssl_policy
 
   tags = {
