@@ -7,7 +7,7 @@ data "aws_acm_certificate" "cert" {
 resource "aws_alb" "alb" {
   name                 = replace(replace(var.name, "/(.{0,32}).*/", "$1"), "/^-+|-+$/", "")
   internal             = var.internal
-  security_groups      = concat([aws_security_group.default.id], var.extra_security_groups)
+  security_groups      = concat([aws_security_group.default.id], aws_security_group.cloudfront[*].id, var.extra_security_groups)
   subnets              = var.subnet_ids
   tags                 = var.tags
   idle_timeout         = var.idle_timeout

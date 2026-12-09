@@ -289,6 +289,12 @@ variable "preserve_host_header" {
   default     = "false"
 }
 
+variable "cloudfront_origin_ingress" {
+  description = "Allow the AWS-managed CloudFront origin-facing prefix list to reach the ALB on tcp/443, via a separate security group attached to the ALB (the list is ~55 rules, so it cannot share a security group with the Akamai list under the default 60-rule quota). Set this while CloudFront still fronts the ALB. When true and ingress_prefix_list_ids is empty, the ALB is no longer open to 0.0.0.0/0"
+  type        = bool
+  default     = false
+}
+
 variable "ingress_prefix_list_ids" {
   description = "A list of customer managed prefix list IDs allowed to access the ALB on ports 80 and 443. If empty, the ALB is open to 0.0.0.0/0 on those ports"
   type        = list(string)
