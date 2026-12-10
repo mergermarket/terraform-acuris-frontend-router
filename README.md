@@ -38,6 +38,7 @@ Module Input Variables
 - `health_check_unhealthy_threshold` - (string) - The number of consecutive health check failures required before considering the target unhealthy (default `"2"`)
 - `health_check_matcher` - (string) - The HTTP codes to use when checking for a successful response from a target. You can specify multiple values (for example, "200,202") or a range of values (for example, "200-299") (default `"200-299"`) 
 - `ingress_prefix_list_ids` - (list(string)) - IDs of customer managed prefix lists allowed to access the ALB on ports 80 and 443, e.g. to restrict access to Fastly or proxy IP ranges; each prefix list counts its maximum number of entries towards the security group rule limit (default `[]`, i.e. open to `0.0.0.0/0`)
+- `create_dns_record` - (bool) - Create the Route53 record for the router (`<env>-<component>.<domain>`). Set to `false` to build the ALB alongside an existing record of the same name, e.g. when migrating from a classic ELB, and cut DNS over separately (default `true`). Existing consumers keep their record: a `moved` block handles the address change
 - `ssl_policy` - (string) - The name of the SSL (security) policy for the ALB HTTPS listener, which determines the TLS protocols and ciphers the ALB will negotiate, e.g. `ELBSecurityPolicy-TLS13-1-2-2021-06` (default `"ELBSecurityPolicy-2016-08"`, the AWS provider default)
 
 Usage

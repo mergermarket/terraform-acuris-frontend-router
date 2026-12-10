@@ -11,5 +11,5 @@ output "default_target_group_arn" {
 }
 
 output "dns_record_fqdn" {
-  value = module.dns_record.fqdn
+  value = var.create_dns_record ? module.dns_record[0].fqdn : null
 }
