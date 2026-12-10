@@ -24,6 +24,8 @@ resource "aws_route53_record" "dns_record" {
   records = [var.target]
   ttl     = var.ttl
 
+  allow_overwrite = var.allow_overwrite
+
   lifecycle {
     prevent_destroy = true
   }
@@ -36,6 +38,8 @@ resource "aws_route53_record" "alb_alias" {
   zone_id = local.zone_id
   name    = local.fqdn
   type    = "A"
+
+  allow_overwrite = var.allow_overwrite
 
   alias {
     name                   = var.target

@@ -62,6 +62,7 @@ module "dns_record" {
   target        = module.alb.alb_dns_name
   alb_zone_id   = module.alb.alb_zone_id
   alias         = var.alias
+  allow_overwrite = var.dns_allow_overwrite
   dev_subdomain = var.dev_subdomain
   zone_id       = var.run_data ? "" : "TESTZONEID"
 }

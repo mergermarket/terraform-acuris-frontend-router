@@ -269,6 +269,12 @@ variable "create_dns_record" {
   default     = true
 }
 
+variable "dns_allow_overwrite" {
+  description = "Allow the Route53 record to overwrite an existing record of the same name and type, e.g. a CNAME created by a legacy CloudFormation stack. Combine with alias = false to replace an existing CNAME's target in one step (an alias A record cannot replace a CNAME)"
+  type        = bool
+  default     = false
+}
+
 variable "alias" {
   description = "Creates a CNAME dns record type"
   default = true
