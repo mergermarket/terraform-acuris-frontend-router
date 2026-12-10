@@ -41,3 +41,9 @@ variable "run_data" {
   description = "Used to switch off data resources when unit testing"
   default     = true
 }
+
+variable "allow_overwrite" {
+  description = "Allow an existing record with the same name and type to be overwritten (UPSERT) instead of failing. Used when taking over a record created elsewhere"
+  type        = bool
+  default     = false
+}
