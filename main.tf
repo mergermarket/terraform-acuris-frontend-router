@@ -45,7 +45,15 @@ module "alb" {
   }
 }
 
+# Existing consumers keep their record: the module address moved from module.dns_record to
+# module.dns_record[0] when create_dns_record was added.
+moved {
+  from = module.dns_record
+  to   = module.dns_record[0]
+}
+
 module "dns_record" {
+  count  = var.create_dns_record ? 1 : 0
   source = "./modules/route53-dns"
 
   domain        = var.alb_domain

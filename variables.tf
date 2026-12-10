@@ -263,6 +263,12 @@ variable "dev_subdomain" {
   default     = false
 }
 
+variable "create_dns_record" {
+  description = "Create the Route53 record for the router (<env>-<component>.<domain>). Set to false to build an ALB alongside an existing record of the same name (e.g. when migrating from a classic ELB) and cut DNS over separately"
+  type        = bool
+  default     = true
+}
+
 variable "alias" {
   description = "Creates a CNAME dns record type"
   default = true
